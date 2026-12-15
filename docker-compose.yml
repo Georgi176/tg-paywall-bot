@@ -1,0 +1,18 @@
+services:
+  tg-paywall-bot:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      BOT_TOKEN: "${BOT_TOKEN}"
+      BOT_USERNAME: "${BOT_USERNAME:-vip_club_bot}"
+      CHANNEL_ID: "${CHANNEL_ID}"
+      WEBHOOK_SECRET: "${WEBHOOK_SECRET}"
+      ADMIN_IDS: "${ADMIN_IDS:-1}"
+      PAYWALL_DB_PATH: "/data/paywall.db"
+    volumes:
+      - paywall_data:/data
+
+volumes:
+  paywall_data:
