@@ -17,4 +17,4 @@ jobs:
       - name: Run billing & webhook unit tests
         run: python -m unittest discover -s tests -v
       - name: Verify paywall demo flow
-        run: python main.py --db :memory: --demo
+        run: "python main.py --db ':memory:' --demo"
